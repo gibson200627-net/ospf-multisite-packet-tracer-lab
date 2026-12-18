@@ -1,0 +1,7 @@
+# Packet Tracer backups / temp files
+*.pka~
+*.pkt~
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db

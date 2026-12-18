@@ -1,0 +1,91 @@
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname D-T-Router
+!
+!
+!
+!
+!
+ip dhcp pool r4lan
+ network 10.0.6.0 255.255.255.0
+ default-router 10.0.6.1
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ ip address 10.0.5.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ ip address 10.0.6.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface Serial2/0
+ ip address 10.0.7.1 255.255.255.252
+!
+interface Serial3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface FastEthernet4/0
+ no ip address
+ shutdown
+!
+interface FastEthernet5/0
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.0.5.0 0.0.0.3 area 0
+ network 10.0.7.0 0.0.0.3 area 0
+ network 10.0.6.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
